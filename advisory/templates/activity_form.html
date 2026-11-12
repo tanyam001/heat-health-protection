@@ -1,0 +1,203 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Plan an Outdoor Activity</title>
+</head>
+
+<body>
+<div class="container activity-container">
+
+    <header class="page-header">
+        <h1>Plan an Outdoor Activity</h1>
+        <p>
+            Enter your activity details to receive
+            personalized heat-safety advice.
+        </p>
+    </header>
+
+    <!-- ACTIVITY FORM -->
+    <form method="post" class="activity-form">
+        {% csrf_token %}
+
+        <section class="form-section">
+            <h2>Activity Details</h2>
+
+            <div class="form-grid">
+                {% for field in form %}
+                    {% if field.name == "location" or field.name == "planned_date" or field.name == "planned_time" or field.name == "activity_type" or field.name == "expected_duration" %}
+                        <div class="form-field">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Personal Information</h2>
+
+            <div class="form-grid">
+                {% for field in form %}
+                    {% if field.name == "age_group" %}
+                        <div class="form-field">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Health Conditions</h2>
+            <p class="section-description">
+                Do any of these conditions apply to you?
+                Select all that apply.
+            </p>
+
+            <div class="checkbox-grid">
+                {% for checkbox in form.health_conditions %}
+                    <label class="checkbox-option">
+                        {{ checkbox.tag }}
+                        <span>{{ checkbox.choice_label }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+
+            <div class="disclosure-field">
+                <p><strong>Disclosure preference</strong></p>
+                {{ form.health_disclosure }}
+                {{ form.health_disclosure.errors }}
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Medications</h2>
+            <p class="section-description">
+                Do you take any of the following medication categories?
+                Select all that apply.
+            </p>
+
+            <div class="checkbox-grid">
+                {% for checkbox in form.medications %}
+                    <label class="checkbox-option">
+                        {{ checkbox.tag }}
+                        <span>{{ checkbox.choice_label }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Outdoor Conditions</h2>
+
+            <div class="form-grid">
+                {% for field in form %}
+                    {% if field.name == "shade_access" or field.name == "water_access" %}
+                        <div class="form-field">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <button type="submit" class="submit-button">
+            Get My Heat-Safety Advice
+        </button>
+
+    </form>
+
+    <!-- RESULTS -->
+    {% if submitted %}
+
+        <section class="results-section">
+
+            <div class="success-message">
+                <h2>Activity saved successfully!</h2>
+                <p>Your activity has been saved to your account.</p>
+            </div>
+
+            <section class="weather-section">
+                <h2>Weather Forecast</h2>
+
+                <div class="weather-grid">
+                    <div class="weather-item">
+                        <span>Temperature</span>
+                        <strong>{{ weather.temperature }} °C</strong>
+                    </div>
+
+                    <div class="weather-item">
+                        <span>Humidity</span>
+                        <strong>{{ weather.humidity }} %</strong>
+                    </div>
+
+                    <div class="weather-item">
+                        <span>Feels like</span>
+                        <strong>{{ weather.feels_like }} °C</strong>
+                    </div>
+
+                    <div class="weather-item">
+                        <span>Wind speed</span>
+                        <strong>{{ weather.wind_speed }} km/h</strong>
+                    </div>
+
+                    <div class="weather-item">
+                        <span>UV index</span>
+                        <strong>{{ weather.uv_index }}</strong>
+                    </div>
+                </div>
+            </section>
+
+            {% if advice %}
+                <section class="advice-section">
+                    <h2>Personalized Heat-Safety Advice</h2>
+
+                    <div class="advice-card">
+                        <h3>Overall Assessment</h3>
+                        <p>{{ advice.overall_assessment }}</p>
+                    </div>
+
+                    <div class="advice-card">
+                        <h3>Before Your Activity</h3>
+                        <p>{{ advice.before_activity }}</p>
+                    </div>
+
+                    <div class="advice-card">
+                        <h3>During Your Activity</h3>
+                        <p>{{ advice.during_activity }}</p>
+                    </div>
+
+                    <div class="advice-card">
+                        <h3>Modify or Postpone</h3>
+                        <p>{{ advice.modify_or_postpone }}</p>
+                    </div>
+
+                    <div class="advice-card">
+                        <h3>Warning Signs</h3>
+                        <p>{{ advice.warning_signs }}</p>
+                    </div>
+                </section>
+            {% endif %}
+
+        </section>
+
+    {% endif %}
+
+    <p class="back-link">
+        <a href="{% url 'home' %}">Back to home</a>
+    </p>
+
+</div>
+</body>
+</html>

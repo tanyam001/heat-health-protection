@@ -1,0 +1,231 @@
+/* General page styling */
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background-color: #f0f2f5;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* Main form container */
+.container {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+/* Form fields */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+/* Field labels */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+
+/* Activity form page */
+
+.activity-container {
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.form-section,
+.weather-section,
+.advice-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.form-section h2,
+.weather-section h2,
+.advice-section h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    font-weight: 600;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    background: #f5f7f8;
+    border: 1px solid #e1e5e8;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.checkbox-option input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.checkbox-option:hover {
+    background: #edf3f5;
+}
+
+.disclosure-field {
+    margin-top: 22px;
+}
+
+.disclosure-field ul {
+    list-style: none;
+    padding: 0;
+}
+
+.disclosure-field li {
+    margin: 10px 0;
+}
+
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 25px 0;
+    border: none;
+    border-radius: 8px;
+    background: #247a70;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #1c625a;
+}
+
+/* Results */
+
+.results-section {
+    margin-top: 40px;
+}
+
+.success-message {
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    background: #edf7f1;
+    border-radius: 10px;
+}
+
+.success-message h2 {
+    margin-top: 0;
+}
+
+.weather-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.weather-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: #f5f7f8;
+    border-radius: 8px;
+}
+
+.weather-item span {
+    color: #666;
+    font-size: 14px;
+}
+
+.advice-card {
+    padding: 18px;
+    margin-bottom: 15px;
+    background: #f5f8f8;
+    border-left: 4px solid #247a70;
+    border-radius: 7px;
+}
+
+.advice-card h3 {
+    margin-top: 0;
+}
+
+.back-link {
+    margin-top: 30px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .activity-container {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .form-grid,
+    .checkbox-grid,
+    .weather-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section,
+    .weather-section,
+    .advice-section {
+        padding: 18px;
+    }
+}
